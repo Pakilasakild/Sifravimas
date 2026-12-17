@@ -6,6 +6,15 @@
 using namespace std;
 string A[25000];//uzsifruotas
 string B[25000];//dalinai issifruotas su bruksneliais
+
+map<char, char> rastiPagrindinesRaides(map<string, int> vienraid, map<string, int> dviraid, map<string, int> triraid, map<string, int> keturraid, map<string, int> penkraid, map<char, char> maxChar);
+map<char, char> rastiG(map<string, int> triraid, map<string, int> keturraid, map<string, int> penkraid, map<string, int> septraid, map<char, char> maxChar);
+map<char, char> rastiK(map<string, int> keturraid, map<char, char> maxChar);
+map<char, char> rastiQ(map<string, int> penkraid, map<string, int> septraid, map<string, int> astraid, map<char, char> maxChar);
+map<char, char> rastiX(map<string, int> triraid, map<string, int> penkraid, map<string, int> sesraid, map<string, int> septraid, map<char, char> maxChar);
+map<char, char> rastiJ(map<string, int> keturraid, map<string, int> penkraid, map<string, int> sesraid, map<string, int> septraid, map<string, int> astraid, map<char, char> maxChar);
+void atstatyti(int n, map<char, char> maxChar);
+
 int main()
 {
     ifstream in("uzsifruotastekstas.txt");
@@ -18,7 +27,7 @@ int main()
     map<string, int> sesraid;
     map<string, int> septraid;
     map<string, int> astraid;
-    char maxA = 0, maxB = 0, maxC = 0, maxD = 0, maxE = 0, maxF = 0, maxG = 0, maxH = 0, maxI = 0, maxJ = 0, maxK = 0, maxL = 0, maxM = 0, maxN = 0, maxO = 0, maxP = 0, maxQ = 0, maxR = 0, maxS = 0, maxT = 0, maxU = 0, maxV = 0, maxW = 0, maxX = 0, maxY = 0, maxZ = 0;
+    map<char, char> maxChar;
     int n = 0;
     string x;
     while (in >> x)
@@ -55,634 +64,17 @@ int main()
             cout << i.first << " " << i.second << endl;
     }*/
 
-    int max = 0;
+    maxChar = rastiPagrindinesRaides(vienraid, dviraid, triraid, keturraid, penkraid, maxChar);
+    maxChar = rastiG(triraid, keturraid, penkraid, septraid, maxChar);
+    maxChar = rastiK(keturraid, maxChar);
+    maxChar = rastiQ(penkraid, septraid, astraid, maxChar);
+    maxChar = rastiX(triraid, penkraid, sesraid, septraid, maxChar);
+    maxChar = rastiJ(keturraid, penkraid, sesraid, septraid, astraid, maxChar);
 
+    atstatyti(n, maxChar);
 
-    for (auto i : vienraid)
-        if (i.second > max) // A, A raide
-        {
-            max = i.second;
-            maxA = i.first[0];
-        }
-
-
-    max = 0;
-    for (auto i : triraid)
-        if (i.second > max && i.first[0] == maxA) // AND, N ir D raides
-        {
-            max = i.second;
-            maxN = i.first[1];
-            maxD = i.first[2];
-        }
-    max = 0;
-    for (auto i : triraid) // THE, T, H ir E raides
-        if (i.second > max && i.first[0] != maxA)
-        {
-            max = i.second;
-            maxT = i.first[0];
-            maxH = i.first[1];
-            maxE = i.first[2];
-        }
-    max = 0;
-    for (auto i : dviraid) // TO, O raide
-    {
-        if (i.second > max && i.first[0] == maxT && i.first[0] != maxA)
-        {
-            max = i.second;
-            maxO = i.first[1];
-        }
-    }
-    max = 0;
-    for (auto i : dviraid) // AS, S raide
-    {
-        if (i.second > max && i.first[0] == maxA && i.first[1] != maxN && i.first[1] != maxT)
-        {
-            max = i.second;
-            maxS = i.first[1];
-        }
-    }
-    max = 0;
-    for (auto i : dviraid) // IN, I raide
-    {
-        if (i.second > max && i.first[0] != maxA && i.first[0] != maxE && i.first[1] == maxN)
-        {
-            max = i.second;
-            maxI = i.first[0];
-        }
-    }
-    max = 0;
-    for (auto i : dviraid) //OF, F raide
-    {
-        if (i.second > max && i.first[0] == maxO && i.first[1] != maxN)
-        {
-            max = i.second;
-            maxF = i.first[1];
-        }
-    }
-
-    max = 0;
-    for (auto i : dviraid) //OR, R raide
-    {
-        if (i.second > max && i.first[0] == maxO && i.first[1] != maxN && i.first[1] != maxF)
-        {
-            max = i.second;
-            maxR = i.first[1];
-        }
-    }
-    max = 0;
-    for (auto i : penkraid) // WHICH, W ir C raides
-    {
-        if (i.second > max && i.first[1] == maxH && i.first[2] == maxI && i.first[4] == maxH)
-        {
-            max = i.second;
-            maxW = i.first[0];
-            maxC = i.first[3];
-        }
-    }
-    max = 0;
-    for (auto i : dviraid) // BY, B ir Y raides
-    {
-        if (i.second > max && i.first[1] != maxE && i.first[0] != maxT && i.first[0] != maxA && i.first[1] != maxN && i.first[0] != maxI && i.first[0] != maxO && i.first[0] != maxW && i.first[0] != maxH && i.first[0] != maxS && i.first[0] != maxD)
-        {
-            max = i.second;
-            maxB = i.first[0];
-            maxY = i.first[1];
-            //cout << i.first << endl;
-        }
-    }
-    max = 0;
-    for (auto i : keturraid) // FROM, M raide
-    {
-        if (i.second > max && i.first[0] == maxF && i.first[1] == maxR && i.first[2] == maxO)
-        {
-            max = i.second;
-            maxM = i.first[3];
-        }
-    }
-    max = 0;
-    for (auto i : keturraid) // USED, U raide
-    {
-        if (i.second > max && i.first[1] == maxS && i.first[2] == maxE && i.first[3] == maxD)
-        {
-            max = i.second;
-            maxU = i.first[0];
-        }
-    }
-    if (maxU == 0)
-    {
-        max = 0;
-        for (auto i : triraid) // BUT, U raide (KItas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxB && i.first[2] == maxT)
-            {
-                max = i.second;
-                maxU = i.first[1];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : keturraid) // HAVE, V raide
-    {
-        if (i.second > max && i.first[0] == maxH && i.first[1] == maxA && i.first[3] == maxE)
-        {
-            max = i.second;
-            maxV = i.first[2];
-        }
-    }
-    if (maxV == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // OVER, V raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxO && i.first[2] == maxE && i.first[3] == maxR)
-            {
-                max = i.second;
-                maxV = i.first[1];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : dviraid) // UP, P raide
-    {
-        if (i.second > max && i.first[0] == maxU && i.first[1] != maxS && i.first[1] != maxN && i.first[1] != maxV)
-        {
-            max = i.second;
-            maxP = i.first[1];
-        }
-    }
-    if (maxP == 0) // PART, P raide (Kitas bandymas)
-    {
-        max = 0;
-        for (auto i : keturraid)
-        {
-            if (i.second > max && i.first[1] == maxA && i.first[2] == maxR && i.first[3] == maxT && i.first[0] != maxC && i.first[0] != maxD && i.first[0] != maxH && i.first[0] != maxM && i.first[0] != maxT && i.first[0] != maxW)
-            {
-                max = i.second;
-                maxP = i.first[0];
-            }
-        }
-    }
-    if (maxP == 0) // POOR, P raide (Kitas bandymas)
-    {
-        max = 0;
-        for (auto i : keturraid)
-        {
-            if (i.second > max && i.first[1] == maxO && i.first[2] == maxO && i.first[3] == maxR && i.first[0] != maxD)
-            {
-                max = i.second;
-                maxP = i.first[0];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : keturraid) //HIGH, G raide
-    {
-        if (i.second > max && i.first[0] == maxH && i.first[1] == maxI && i.first[3] == maxH)
-        {
-            max = i.second;
-            maxG = i.first[2];
-        }
-    }
-
-    if (maxG == 0)
-    {
-        max = 0;
-        for (auto i : triraid) //AGE, G raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxA && i.first[2] == maxE && i.first[1] != maxR && i.first[1] != maxT && i.first[1] != maxC && i.first[1] != maxP)
-            {
-                max = i.second;
-                maxG = i.first[1];
-            }
-        }
-    }
-
-    if (maxG == 0)
-    {
-        max = 0;
-        for (auto i : keturraid)// GOOD, G raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxO && i.first[2] == maxO && i.first[3] == maxD && i.first[0] != maxH && i.first[0] != maxM && i.first[0] != maxW && i.first[0] != maxF)
-            {
-                max = i.second;
-                maxG = i.first[0];
-            }
-        }
-    }
-    if (maxG == 0)
-    {
-        max = 0;
-        for (auto i : penkraid)// AGAIN, G raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxA && i.first[2] == maxA && i.first[3] == maxI && i.first[4] == maxN)
-            {
-                max = i.second;
-                maxG = i.first[1];
-            }
-        }
-    }
-    if (maxG == 0)
-    {
-        max = 0;
-        for (auto i : septraid)// THROUGH, G raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxT && i.first[1] == maxH && i.first[2] == maxR && i.first[3] == maxO && i.first[4] == maxU && i.first[6] == maxH)
-            {
-                max = i.second;
-                maxG = i.first[5];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : triraid)// ALL, L raide
-    {
-        if (i.second > max && i.first[0] == maxA && i.first[2] == i.first[1])
-        {
-            max = i.second;
-            maxL = i.first[1];
-        }
-    }
-    max = 0;
-    for (auto i : keturraid)// MAKE, K raide
-    {
-        if (i.second > max && i.first[0] == maxM && i.first[1] == maxA && i.first[3] == maxE && i.first[2] != maxD && i.first[2] != maxT && i.first[2] != maxN && i.first[2] != maxL)
-        {
-            max = i.second;
-            maxK = i.first[2];
-        }
-    }
-    if (maxK == 0)
-    {
-        max = 0;
-        for (auto i : keturraid)// ROCK, K raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxR && i.first[1] == maxO && i.first[2] == maxC)
-            {
-                max = i.second;
-                maxK = i.first[3];
-            }
-        }
-    }
-    if (maxK == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // LACK, K raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxL && i.first[1] == maxA && i.first[2] == maxC && i.first[3] != maxE)
-            {
-                max = i.second;
-                maxK = i.first[3];
-            }
-        }
-    }
-    if (maxK == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // TAKE, K raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxT && i.first[1] == maxA && i.first[3] == maxE && i.first[2] != maxL && i.first[2] != maxM && i.first[2] != maxP && i.first[2] != maxR)
-            {
-                max = i.second;
-                maxK = i.first[2];
-            }
-        }
-    }
-    if (maxK == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // BACK, K raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxB && i.first[1] == maxA && i.first[2] == maxC && i.first[3] != maxH)
-            {
-                max = i.second;
-                maxK = i.first[3];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : septraid)// QUALITY, Q raide
-    {
-        if (i.second > max && i.first[1] == maxU && i.first[2] == maxA && i.first[3] == maxL && i.first[4] == maxI && i.first[5] == maxT && i.first[6] == maxY && i.first[2] != maxD)
-        {
-            max = i.second;
-            maxQ = i.first[0];
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : penkraid)// QUICK, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxI && i.first[3] == maxC && i.first[4] == maxK)
-            {
-                max = i.second;
-                maxQ = i.first[0];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : penkraid)// EQUAL, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxE && i.first[2] == maxU && i.first[3] == maxA && i.first[4] == maxL)
-            {
-                max = i.second;
-                maxQ = i.first[1];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : astraid) // EQUALITY, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxE && i.first[2] == maxU && i.first[3] == maxA && i.first[4] == maxL && i.first[5] == maxI && i.first[6] == maxT && i.first[7] == maxY)
-            {
-                max = i.second;
-                maxQ = i.first[1];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : penkraid) // QUEST, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxE && i.first[3] == maxS && i.first[4] == maxT)
-            {
-                max = i.second;
-                maxQ = i.first[0];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : astraid) // REQUIRED(S), Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxR && i.first[1] == maxE && i.first[3] == maxU && i.first[4] == maxI && i.first[5] == maxR && i.first[6] == maxE && (i.first[7] == maxD || i.first[7] == maxS))
-            {
-                max = i.second;
-                maxQ = i.first[2];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : septraid) // QUARTER, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxA && i.first[3] == maxR && i.first[4] == maxT && i.first[5] == maxE && i.first[6] == maxR)
-            {
-                max = i.second;
-                maxQ = i.first[0];
-            }
-        }
-    }
-    if (maxQ == 0)
-    {
-        max = 0;
-        for (auto i : penkraid) // QUEEN, Q raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxE && i.first[3] == maxE && i.first[4] == maxN)
-            {
-                max = i.second;
-                maxQ = i.first[0];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : septraid)// EXAMPLE, X raide
-    {
-        if (i.second > max && i.first[0] == maxE && i.first[2] == maxA && i.first[3] == maxM && i.first[4] == maxP && i.first[5] == maxL && i.first[6] == maxE)
-        {
-            max = i.second;
-            maxX = i.first[1];
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : triraid)// MAX OR WAX, X raide (Kitas bandymas)
-        {
-            if (i.second > max && (i.first[0] == maxM || i.first[0] == maxW) && i.first[1] == maxA && i.first[2] != maxN && i.first[2] != maxP && i.first[2] != maxT && i.first[2] != maxY && i.first[2] != maxR && i.first[2] != maxS && i.first[2] != maxO && i.first[2] != maxD)
-            {
-                max = i.second;
-                maxX = i.first[2];
-            }
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : triraid)// SIX OR MIX, X raide (Kitas bandymas)
-        {
-            if (i.second > max && (i.first[0] == maxS || i.first[0] == maxM) && i.first[1] == maxI && i.first[2] != maxN && i.first[2] != maxT && i.first[2] != maxR && i.first[2] != maxD && i.first[2] != maxO && i.first[2] != maxD)
-            {
-                max = i.second;
-                maxX = i.first[2];
-            }
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : penkraid) // MIXED, X raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxM && i.first[1] == maxI && i.first[3] == maxE && i.first[4] == maxD)
-            {
-                max = i.second;
-                maxX = i.first[2];
-            }
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : septraid) // EXPRESS, X raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxE && i.first[2] == maxP && i.first[3] == maxR && i.first[4] == maxE && i.first[5] == maxS && i.first[6] == maxS)
-            {
-                max = i.second;
-                maxX = i.first[1];
-            }
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : septraid) // MAXIMUM, X raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxM && i.first[1] == maxA && i.first[3] == maxI && i.first[4] == maxM && i.first[5] == maxU && i.first[6] == maxM)
-            {
-                max = i.second;
-                maxX = i.first[2];
-            }
-        }
-    }
-    if (maxX == 0)
-    {
-        max = 0;
-        for (auto i : sesraid) // EXTEND, X raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxE && i.first[2] == maxT && i.first[3] == maxE && i.first[4] == maxN && (i.first[5] == maxD || i.first[5] == maxT))
-            {
-                max = i.second;
-                maxX = i.first[1];
-            }
-        }
-    }
-    max = 0;
-    for (auto i : keturraid)// SIZE, Z raide
-    {
-        if (i.second > max && i.first[0] == maxS && i.first[1] == maxI && i.first[3] == maxE && i.first[2] != maxT && i.first[2] != maxD && i.first[2] != maxN && i.first[2] != maxR)
-        {
-            max = i.second;
-            maxZ = i.first[2];
-        }
-    }
-    max = 0;
-    for (auto i : astraid) // ADJACENT, J raide
-    {
-        if (i.second > max && i.first[0] == maxA && i.first[1] == maxD && i.first[3] == maxA && i.first[4] == maxC && i.first[5] == maxE && i.first[6] == maxN && i.first[7] == maxT)
-        {
-            max = i.second;
-            maxJ = i.first[2];
-        }
-    }
-    if (maxJ == 0)
-    {
-        max = 0;
-        for (auto i : sesraid) // OBJECT, J raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxO && i.first[1] == maxB && i.first[3] == maxE && i.first[4] == maxC && i.first[5] == maxT)
-            {
-                max = i.second;
-                maxJ = i.first[2];
-            }
-        }
-    }
-    if (maxJ == 0)
-    {
-        max = 0;
-        for (auto i : septraid) // OBJECTS, J raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxO && i.first[1] == maxB && i.first[3] == maxE && i.first[4] == maxC && i.first[5] == maxT && i.first[6] == maxS)
-            {
-                max = i.second;
-                maxJ = i.first[2];
-            }
-        }
-    }
-    if (maxJ == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // JUST, J raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxS && i.first[3] == maxT && i.first[0] != maxM && i.first[0] != maxD && i.first[0] != maxG && i.first[0] != maxR && i.first[0] != maxB)
-            {
-                max = i.second;
-                maxJ = i.first[0];
-            }
-        }
-    }
-    if (maxJ == 0)
-    {
-        max = 0;
-        for (auto i : penkraid) // MAJOR, J raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[0] == maxM && i.first[1] == maxA && i.first[3] == maxO && i.first[4] == maxR)
-            {
-                max = i.second;
-                maxJ = i.first[2];
-            }
-        }
-    }
-    if (maxJ == 0)
-    {
-        max = 0;
-        for (auto i : keturraid) // JUNE, J raide (Kitas bandymas)
-        {
-            if (i.second > max && i.first[1] == maxU && i.first[2] == maxN && i.first[3] == maxE && i.first[0] != maxM && i.first[0] != maxD && i.first[0] != maxR && i.first[0] != maxT)
-            {
-                max = i.second;
-                maxJ = i.first[0];
-            }
-        }
-    }
-
-
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < A[i].length(); j++)
-        {
-            if (A[i][j] == maxA)
-                B[i][j] = 'A';
-            if (A[i][j] == maxB)
-                B[i][j] = 'B';
-            if (A[i][j] == maxC)
-                B[i][j] = 'C';
-            if (A[i][j] == maxD)
-                B[i][j] = 'D';
-            if (A[i][j] == maxE)
-                B[i][j] = 'E';
-            if (A[i][j] == maxF)
-                B[i][j] = 'F';
-            if (A[i][j] == maxG)
-                B[i][j] = 'G';
-            if (A[i][j] == maxH)
-                B[i][j] = 'H';
-            if (A[i][j] == maxI)
-                B[i][j] = 'I';
-            if (A[i][j] == maxJ)
-                B[i][j] = 'J';
-            if (A[i][j] == maxK)
-                B[i][j] = 'K';
-            if (A[i][j] == maxL)
-                B[i][j] = 'L';
-            if (A[i][j] == maxM)
-                B[i][j] = 'M';
-            if (A[i][j] == maxN)
-                B[i][j] = 'N';
-            if (A[i][j] == maxO)
-                B[i][j] = 'O';
-            if (A[i][j] == maxP)
-                B[i][j] = 'P';
-            if (A[i][j] == maxQ)
-                B[i][j] = 'Q';
-            if (A[i][j] == maxR)
-                B[i][j] = 'R';
-            if (A[i][j] == maxS)
-                B[i][j] = 'S';
-            if (A[i][j] == maxT)
-                B[i][j] = 'T';
-            if (A[i][j] == maxU)
-                B[i][j] = 'U';
-            if (A[i][j] == maxV)
-                B[i][j] = 'V';
-            if (A[i][j] == maxW)
-                B[i][j] = 'W';
-            if (A[i][j] == maxX)
-                B[i][j] = 'X';
-            if (A[i][j] == maxY)
-                B[i][j] = 'Y';
-            if (A[i][j] == maxZ)
-                B[i][j] = 'Z';
-        }
-    }
-    for(int i=0; i<n; i++)
-    {
-        for(int j=0; j<A[i].length(); j++)
-        {
-            if (B[i][j] == '_')
-            {
-                B[i][j] = 'Z';
-            }
-        }
-    }
-    //cout << "\nA yra " << maxA << "\nG " << maxG << "\nI " << maxI << "\nN " << maxN << "\nS " << maxS << "\nT " << maxT << endl;
-    //cout << "\nA yra " << maxA << "\nR " << maxR << "\nN " << maxN << "\nT " << maxT << "\nE " << maxE << "\nO " << maxO << "\nS " << maxS << "\nI " << maxI << "\nH " << maxH << "\nB " << maxB << "\nI " << maxI << "\nF " << maxF << "\nG " << maxG << endl;
+    //cout << "\nA yra " << maxChar['A'] << "\nG " << maxChar['G'] << "\nI " << maxChar['I'] << "\nN " << maxChar['N'] << "\nS " << maxChar['S'] << "\nT " << maxChar['T'] << endl;
+    //cout << "\nA yra " << maxChar['A'] << "\nR " << maxChar['R'] << "\nN " << maxChar['N'] << "\nT " << maxChar['T'] << "\nE " << maxChar['E'] << "\nO " << maxChar['O'] << "\nS " << maxChar['S'] << "\nI " << maxChar['I'] << "\nH " << maxChar['H'] << "\nB " << maxChar['B'] << "\nI " << maxChar['I'] << "\nF " << maxChar['F'] << "\nG " << maxChar['G'] << endl;
     ofstream out("tikrastekstas.txt");
     for (int i = 0; i < n; i++)
     {
@@ -690,4 +82,619 @@ int main()
     }
     out.close();
     return 0;
+}
+
+map<char, char> rastiPagrindinesRaides(map<string, int> vienraid, map<string, int> dviraid, map<string, int> triraid, map<string, int> keturraid, map<string, int> penkraid, map<char, char> maxChar)
+{
+    int max = 0;
+
+    for (auto i : vienraid)
+        if (i.second > max) // A, A raide
+        {
+            max = i.second;
+            maxChar['A'] = i.first[0];
+        }
+
+    max = 0;
+    for (auto i : triraid)
+        if (i.second > max && i.first[0] == maxChar['A']) // AND, N ir D raides
+        {
+            max = i.second;
+            maxChar['N'] = i.first[1];
+            maxChar['D'] = i.first[2];
+        }
+    max = 0;
+    for (auto i : triraid) // THE, T, H ir E raides
+        if (i.second > max && i.first[0] != maxChar['A'])
+        {
+            max = i.second;
+            maxChar['T'] = i.first[0];
+            maxChar['H'] = i.first[1];
+            maxChar['E'] = i.first[2];
+        }
+    max = 0;
+    for (auto i : dviraid) // TO, O raide
+    {
+        if (i.second > max && i.first[0] == maxChar['T'] && i.first[0] != maxChar['A'])
+        {
+            max = i.second;
+            maxChar['O'] = i.first[1];
+        }
+    }
+    max = 0;
+    for (auto i : dviraid) // AS, S raide
+    {
+        if (i.second > max && i.first[0] == maxChar['A'] && i.first[1] != maxChar['N'] && i.first[1] != maxChar['T'])
+        {
+            max = i.second;
+            maxChar['S'] = i.first[1];
+        }
+    }
+    max = 0;
+    for (auto i : dviraid) // IN, I raide
+    {
+        if (i.second > max && i.first[0] != maxChar['A'] && i.first[0] != maxChar['E'] && i.first[1] == maxChar['N'])
+        {
+            max = i.second;
+            maxChar['I'] = i.first[0];
+        }
+    }
+    max = 0;
+    for (auto i : dviraid) //OF, F raide
+    {
+        if (i.second > max && i.first[0] == maxChar['O'] && i.first[1] != maxChar['N'])
+        {
+            max = i.second;
+            maxChar['F'] = i.first[1];
+        }
+    }
+
+    max = 0;
+    for (auto i : dviraid) //OR, R raide
+    {
+        if (i.second > max && i.first[0] == maxChar['O'] && i.first[1] != maxChar['N'] && i.first[1] != maxChar['F'])
+        {
+            max = i.second;
+            maxChar['R'] = i.first[1];
+        }
+    }
+    max = 0;
+    for (auto i : penkraid) // WHICH, W ir C raides
+    {
+        if (i.second > max && i.first[1] == maxChar['H'] && i.first[2] == maxChar['I'] && i.first[4] == maxChar['H'])
+        {
+            max = i.second;
+            maxChar['W'] = i.first[0];
+            maxChar['C'] = i.first[3];
+        }
+    }
+    max = 0;
+    for (auto i : dviraid) // BY, B ir Y raides
+    {
+        if (i.second > max && i.first[1] != maxChar['E'] && i.first[0] != maxChar['T'] && i.first[0] != maxChar['A'] && i.first[1] != maxChar['N'] && i.first[0] != maxChar['I'] && i.first[0] != maxChar['O'] && i.first[0] != maxChar['W'] && i.first[0] != maxChar['H'] && i.first[0] != maxChar['S'] && i.first[0] != maxChar['D'])
+        {
+            max = i.second;
+            maxChar['B'] = i.first[0];
+            maxChar['Y'] = i.first[1];
+            //cout << i.first << endl;
+        }
+    }
+    max = 0;
+    for (auto i : keturraid) // FROM, M raide
+    {
+        if (i.second > max && i.first[0] == maxChar['F'] && i.first[1] == maxChar['R'] && i.first[2] == maxChar['O'])
+        {
+            max = i.second;
+            maxChar['M'] = i.first[3];
+        }
+    }
+    max = 0;
+    for (auto i : keturraid) // USED, U raide
+    {
+        if (i.second > max && i.first[1] == maxChar['S'] && i.first[2] == maxChar['E'] && i.first[3] == maxChar['D'])
+        {
+            max = i.second;
+            maxChar['U'] = i.first[0];
+        }
+    }
+    if (maxChar['U'] == 0)
+    {
+        max = 0;
+        for (auto i : triraid) // BUT, U raide (KItas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['B'] && i.first[2] == maxChar['T'])
+            {
+                max = i.second;
+                maxChar['U'] = i.first[1];
+            }
+        }
+    }
+    max = 0;
+    for (auto i : keturraid) // HAVE, V raide
+    {
+        if (i.second > max && i.first[0] == maxChar['H'] && i.first[1] == maxChar['A'] && i.first[3] == maxChar['E'])
+        {
+            max = i.second;
+            maxChar['V'] = i.first[2];
+        }
+    }
+    if (maxChar['V'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // OVER, V raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['O'] && i.first[2] == maxChar['E'] && i.first[3] == maxChar['R'])
+            {
+                max = i.second;
+                maxChar['V'] = i.first[1];
+            }
+        }
+    }
+    max = 0;
+    for (auto i : dviraid) // UP, P raide
+    {
+        if (i.second > max && i.first[0] == maxChar['U'] && i.first[1] != maxChar['S'] && i.first[1] != maxChar['N'] && i.first[1] != maxChar['V'])
+        {
+            max = i.second;
+            maxChar['P'] = i.first[1];
+        }
+    }
+    if (maxChar['P'] == 0) // PART, P raide (Kitas bandymas)
+    {
+        max = 0;
+        for (auto i : keturraid)
+        {
+            if (i.second > max && i.first[1] == maxChar['A'] && i.first[2] == maxChar['R'] && i.first[3] == maxChar['T'] && i.first[0] != maxChar['C'] && i.first[0] != maxChar['D'] && i.first[0] != maxChar['H'] && i.first[0] != maxChar['M'] && i.first[0] != maxChar['T'] && i.first[0] != maxChar['W'])
+            {
+                max = i.second;
+                maxChar['P'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['P'] == 0) // POOR, P raide (Kitas bandymas)
+    {
+        max = 0;
+        for (auto i : keturraid)
+        {
+            if (i.second > max && i.first[1] == maxChar['O'] && i.first[2] == maxChar['O'] && i.first[3] == maxChar['R'] && i.first[0] != maxChar['D'])
+            {
+                max = i.second;
+                maxChar['P'] = i.first[0];
+            }
+        }
+    }
+    max = 0;
+    for (auto i : triraid)// ALL, L raide
+    {
+        if (i.second > max && i.first[0] == maxChar['A'] && i.first[2] == i.first[1])
+        {
+            max = i.second;
+            maxChar['L'] = i.first[1];
+        }
+    }
+    max = 0;
+    for (auto i : keturraid)// SIZE, Z raide
+    {
+        if (i.second > max && i.first[0] == maxChar['S'] && i.first[1] == maxChar['I'] && i.first[3] == maxChar['E'] && i.first[2] != maxChar['T'] && i.first[2] != maxChar['D'] && i.first[2] != maxChar['N'] && i.first[2] != maxChar['R'])
+        {
+            max = i.second;
+            maxChar['Z'] = i.first[2];
+        }
+    }
+
+    return maxChar;
+}
+
+map<char, char> rastiG(map<string, int> triraid, map<string, int> keturraid, map<string, int> penkraid, map<string, int> septraid, map<char, char> maxChar)
+{
+    int max = 0;
+    for (auto i : keturraid) //HIGH, G raide
+    {
+        if (i.second > max && i.first[0] == maxChar['H'] && i.first[1] == maxChar['I'] && i.first[3] == maxChar['H'])
+        {
+            max = i.second;
+            maxChar['G'] = i.first[2];
+        }
+    }
+
+    if (maxChar['G'] == 0)
+    {
+        max = 0;
+        for (auto i : triraid) //AGE, G raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['A'] && i.first[2] == maxChar['E'] && i.first[1] != maxChar['R'] && i.first[1] != maxChar['T'] && i.first[1] != maxChar['C'] && i.first[1] != maxChar['P'])
+            {
+                max = i.second;
+                maxChar['G'] = i.first[1];
+            }
+        }
+    }
+
+    if (maxChar['G'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid)// GOOD, G raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['O'] && i.first[2] == maxChar['O'] && i.first[3] == maxChar['D'] && i.first[0] != maxChar['H'] && i.first[0] != maxChar['M'] && i.first[0] != maxChar['W'] && i.first[0] != maxChar['F'])
+            {
+                max = i.second;
+                maxChar['G'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['G'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid)// AGAIN, G raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['A'] && i.first[2] == maxChar['A'] && i.first[3] == maxChar['I'] && i.first[4] == maxChar['N'])
+            {
+                max = i.second;
+                maxChar['G'] = i.first[1];
+            }
+        }
+    }
+    if (maxChar['G'] == 0)
+    {
+        max = 0;
+        for (auto i : septraid)// THROUGH, G raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['T'] && i.first[1] == maxChar['H'] && i.first[2] == maxChar['R'] && i.first[3] == maxChar['O'] && i.first[4] == maxChar['U'] && i.first[6] == maxChar['H'])
+            {
+                max = i.second;
+                maxChar['G'] = i.first[5];
+            }
+        }
+    }
+
+    return maxChar;
+}
+
+map<char, char> rastiK(map<string, int> keturraid, map<char, char> maxChar)
+{
+    int max = 0;
+    for (auto i : keturraid)// MAKE, K raide
+    {
+        if (i.second > max && i.first[0] == maxChar['M'] && i.first[1] == maxChar['A'] && i.first[3] == maxChar['E'] && i.first[2] != maxChar['D'] && i.first[2] != maxChar['T'] && i.first[2] != maxChar['N'] && i.first[2] != maxChar['L'])
+        {
+            max = i.second;
+            maxChar['K'] = i.first[2];
+        }
+    }
+    if (maxChar['K'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid)// ROCK, K raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['R'] && i.first[1] == maxChar['O'] && i.first[2] == maxChar['C'])
+            {
+                max = i.second;
+                maxChar['K'] = i.first[3];
+            }
+        }
+    }
+    if (maxChar['K'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // LACK, K raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['L'] && i.first[1] == maxChar['A'] && i.first[2] == maxChar['C'] && i.first[3] != maxChar['E'])
+            {
+                max = i.second;
+                maxChar['K'] = i.first[3];
+            }
+        }
+    }
+    if (maxChar['K'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // TAKE, K raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['T'] && i.first[1] == maxChar['A'] && i.first[3] == maxChar['E'] && i.first[2] != maxChar['L'] && i.first[2] != maxChar['M'] && i.first[2] != maxChar['P'] && i.first[2] != maxChar['R'])
+            {
+                max = i.second;
+                maxChar['K'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['K'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // BACK, K raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['B'] && i.first[1] == maxChar['A'] && i.first[2] == maxChar['C'] && i.first[3] != maxChar['H'])
+            {
+                max = i.second;
+                maxChar['K'] = i.first[3];
+            }
+        }
+    }
+
+    return maxChar;
+}
+
+map<char, char> rastiQ(map<string, int> penkraid, map<string, int> septraid, map<string, int> astraid, map<char, char> maxChar)
+{
+    int max = 0;
+    for (auto i : septraid)// QUALITY, Q raide
+    {
+        if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['A'] && i.first[3] == maxChar['L'] && i.first[4] == maxChar['I'] && i.first[5] == maxChar['T'] && i.first[6] == maxChar['Y'] && i.first[2] != maxChar['D'])
+        {
+            max = i.second;
+            maxChar['Q'] = i.first[0];
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid)// QUICK, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['I'] && i.first[3] == maxChar['C'] && i.first[4] == maxChar['K'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid)// EQUAL, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['E'] && i.first[2] == maxChar['U'] && i.first[3] == maxChar['A'] && i.first[4] == maxChar['L'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[1];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : astraid) // EQUALITY, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['E'] && i.first[2] == maxChar['U'] && i.first[3] == maxChar['A'] && i.first[4] == maxChar['L'] && i.first[5] == maxChar['I'] && i.first[6] == maxChar['T'] && i.first[7] == maxChar['Y'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[1];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid) // QUEST, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['E'] && i.first[3] == maxChar['S'] && i.first[4] == maxChar['T'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : astraid) // REQUIRED(S), Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['R'] && i.first[1] == maxChar['E'] && i.first[3] == maxChar['U'] && i.first[4] == maxChar['I'] && i.first[5] == maxChar['R'] && i.first[6] == maxChar['E'] && (i.first[7] == maxChar['D'] || i.first[7] == maxChar['S']))
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : septraid) // QUARTER, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['A'] && i.first[3] == maxChar['R'] && i.first[4] == maxChar['T'] && i.first[5] == maxChar['E'] && i.first[6] == maxChar['R'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['Q'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid) // QUEEN, Q raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['E'] && i.first[3] == maxChar['E'] && i.first[4] == maxChar['N'])
+            {
+                max = i.second;
+                maxChar['Q'] = i.first[0];
+            }
+        }
+    }
+
+    return maxChar;
+}
+
+map<char, char> rastiX(map<string, int> triraid, map<string, int> penkraid, map<string, int> sesraid, map<string, int> septraid, map<char, char> maxChar)
+{
+    int max = 0;
+    for (auto i : septraid)// EXAMPLE, X raide
+    {
+        if (i.second > max && i.first[0] == maxChar['E'] && i.first[2] == maxChar['A'] && i.first[3] == maxChar['M'] && i.first[4] == maxChar['P'] && i.first[5] == maxChar['L'] && i.first[6] == maxChar['E'])
+        {
+            max = i.second;
+            maxChar['X'] = i.first[1];
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : triraid)// MAX OR WAX, X raide (Kitas bandymas)
+        {
+            if (i.second > max && (i.first[0] == maxChar['M'] || i.first[0] == maxChar['W']) && i.first[1] == maxChar['A'] && i.first[2] != maxChar['N'] && i.first[2] != maxChar['P'] && i.first[2] != maxChar['T'] && i.first[2] != maxChar['Y'] && i.first[2] != maxChar['R'] && i.first[2] != maxChar['S'] && i.first[2] != maxChar['O'] && i.first[2] != maxChar['D'])
+            {
+                max = i.second;
+                maxChar['X'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : triraid)// SIX OR MIX, X raide (Kitas bandymas)
+        {
+            if (i.second > max && (i.first[0] == maxChar['S'] || i.first[0] == maxChar['M']) && i.first[1] == maxChar['I'] && i.first[2] != maxChar['N'] && i.first[2] != maxChar['T'] && i.first[2] != maxChar['R'] && i.first[2] != maxChar['D'] && i.first[2] != maxChar['O'] && i.first[2] != maxChar['D'])
+            {
+                max = i.second;
+                maxChar['X'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid) // MIXED, X raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['M'] && i.first[1] == maxChar['I'] && i.first[3] == maxChar['E'] && i.first[4] == maxChar['D'])
+            {
+                max = i.second;
+                maxChar['X'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : septraid) // EXPRESS, X raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['E'] && i.first[2] == maxChar['P'] && i.first[3] == maxChar['R'] && i.first[4] == maxChar['E'] && i.first[5] == maxChar['S'] && i.first[6] == maxChar['S'])
+            {
+                max = i.second;
+                maxChar['X'] = i.first[1];
+            }
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : septraid) // MAXIMUM, X raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['M'] && i.first[1] == maxChar['A'] && i.first[3] == maxChar['I'] && i.first[4] == maxChar['M'] && i.first[5] == maxChar['U'] && i.first[6] == maxChar['M'])
+            {
+                max = i.second;
+                maxChar['X'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['X'] == 0)
+    {
+        max = 0;
+        for (auto i : sesraid) // EXTEND, X raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['E'] && i.first[2] == maxChar['T'] && i.first[3] == maxChar['E'] && i.first[4] == maxChar['N'] && (i.first[5] == maxChar['D'] || i.first[5] == maxChar['T']))
+            {
+                max = i.second;
+                maxChar['X'] = i.first[1];
+            }
+        }
+    }
+
+    return maxChar;
+}
+
+map<char, char> rastiJ(map<string, int> keturraid, map<string, int> penkraid, map<string, int> sesraid, map<string, int> septraid, map<string, int> astraid, map<char, char> maxChar)
+{
+    int max = 0;
+    for (auto i : astraid) // ADJACENT, J raide
+    {
+        if (i.second > max && i.first[0] == maxChar['A'] && i.first[1] == maxChar['D'] && i.first[3] == maxChar['A'] && i.first[4] == maxChar['C'] && i.first[5] == maxChar['E'] && i.first[6] == maxChar['N'] && i.first[7] == maxChar['T'])
+        {
+            max = i.second;
+            maxChar['J'] = i.first[2];
+        }
+    }
+    if (maxChar['J'] == 0)
+    {
+        max = 0;
+        for (auto i : sesraid) // OBJECT, J raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['O'] && i.first[1] == maxChar['B'] && i.first[3] == maxChar['E'] && i.first[4] == maxChar['C'] && i.first[5] == maxChar['T'])
+            {
+                max = i.second;
+                maxChar['J'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['J'] == 0)
+    {
+        max = 0;
+        for (auto i : septraid) // OBJECTS, J raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['O'] && i.first[1] == maxChar['B'] && i.first[3] == maxChar['E'] && i.first[4] == maxChar['C'] && i.first[5] == maxChar['T'] && i.first[6] == maxChar['S'])
+            {
+                max = i.second;
+                maxChar['J'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['J'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // JUST, J raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['S'] && i.first[3] == maxChar['T'] && i.first[0] != maxChar['M'] && i.first[0] != maxChar['D'] && i.first[0] != maxChar['G'] && i.first[0] != maxChar['R'] && i.first[0] != maxChar['B'])
+            {
+                max = i.second;
+                maxChar['J'] = i.first[0];
+            }
+        }
+    }
+    if (maxChar['J'] == 0)
+    {
+        max = 0;
+        for (auto i : penkraid) // MAJOR, J raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[0] == maxChar['M'] && i.first[1] == maxChar['A'] && i.first[3] == maxChar['O'] && i.first[4] == maxChar['R'])
+            {
+                max = i.second;
+                maxChar['J'] = i.first[2];
+            }
+        }
+    }
+    if (maxChar['J'] == 0)
+    {
+        max = 0;
+        for (auto i : keturraid) // JUNE, J raide (Kitas bandymas)
+        {
+            if (i.second > max && i.first[1] == maxChar['U'] && i.first[2] == maxChar['N'] && i.first[3] == maxChar['E'] && i.first[0] != maxChar['M'] && i.first[0] != maxChar['D'] && i.first[0] != maxChar['R'] && i.first[0] != maxChar['T'])
+            {
+                max = i.second;
+                maxChar['J'] = i.first[0];
+            }
+        }
+    }
+
+    return maxChar;
+}
+
+void atstatyti(int n, map<char, char> maxChar)
+{
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < A[i].length(); j++)
+        {
+            for (auto p : maxChar)
+            {
+                if (A[i][j] == p.second)
+                    B[i][j] = p.first;
+            }
+        }
+    }
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < A[i].length(); j++)
+        {
+            if (B[i][j] == '_')
+            {
+                B[i][j] = 'Z';
+            }
+        }
+    }
 }

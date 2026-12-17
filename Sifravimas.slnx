@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Sifravimas/Sifravimas.vcxproj" />
+  <Project Path="Sifravimas/Sifravimas.vcxproj" Id="4907f360-8b1b-483b-a210-591013342944" />
 </Solution>
